@@ -315,7 +315,8 @@ def generate_latent(generate_args, args):
 
     # Create a new OpenAI client.
     client = AsyncOpenAI(
-        api_key=os.environ.get("OPENAI_API_KEY"),
+        base_url="https://openrouter.ai/api/v1",
+        api_key=os.environ.get("OPENROUTER_API_KEY"),
         timeout=60.0,
         http_client=httpx.AsyncClient(
             limits=httpx.Limits(
@@ -388,7 +389,8 @@ def generate_training(args, generate_args):
 
     # Create a new OpenAI client.
     client = AsyncOpenAI(
-        api_key=os.environ.get("OPENAI_API_KEY"),
+        base_url="https://openrouter.ai/api/v1",
+        api_key=os.environ.get("OPENROUTER_API_KEY"),
         timeout=60.0,
         http_client=httpx.AsyncClient(
             limits=httpx.Limits(
@@ -563,7 +565,8 @@ def generate_dpo_training(args, inference_args):
 
     # Create a new OpenAI client.
     client = AsyncOpenAI(
-        api_key=os.environ.get("OPENAI_API_KEY"),
+        base_url="https://openrouter.ai/api/v1",
+        api_key=os.environ.get("OPENROUTER_API_KEY"),
         timeout=60.0,
         http_client=httpx.AsyncClient(
             limits=httpx.Limits(
